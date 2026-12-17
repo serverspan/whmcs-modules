@@ -14,6 +14,7 @@ The repository is intentionally source-first: no encoded PHP, no hidden licensin
 |---|---|---:|---|---|
 | [Revolut Gateway](payments/revolut/) | Payment gateway | 1.0.0-beta.1 | Beta | Embedded card checkout, saved payment methods, recurring merchant-initiated charges, refunds, Revolut Pay and verified webhooks. |
 | [Sales Tracker](addons/sales-tracker/) | Addon | 1.0.0-beta.1 | Beta | Sales dashboards, agent attribution, product rankings, order trends and custom reporting periods. |
+| [Revenue Inspector](addons/revenue-inspector/) | Addon | 1.0.0-beta.1 | Beta | Read-only recurring price comparisons, zero fees, past due dates and CSV export. |
 | [Colete Online](addons/colete-online/) | Addon | 1.0.0-beta.1 | Beta | Courier quotes, shipment creation, AWB/label handling, COD/options and tracking from WHMCS orders. |
 | [LogicBoxes Tools](addons/logicboxes-tools/) | Addon | 1.0.0-beta.1 | Beta | Multi-account LogicBoxes/ResellerClub customer, domain, pricing, promo, transfer, SSO and automation toolkit with dry-run jobs and rollback data. |
 | [Super Email Verification](addons/supermailverify/) | Addon | 1.0.0 | Beta | Email verification, disposable-domain blocking, duplicate-address defenses, email/IP bans, captcha gates, reminders and cleanup automation. |
@@ -55,6 +56,7 @@ Or package one module:
 ```bash
 make package-revolut
 make package-sales-tracker
+make package-revenue-inspector
 make package-colete-online
 make package-logicboxes-tools
 make package-supermailverify
