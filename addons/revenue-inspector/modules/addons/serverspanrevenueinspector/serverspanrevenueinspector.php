@@ -106,7 +106,7 @@ function serverspanrevenueinspector_output(array $vars): void
         echo $totals ? 'No findings.' : 'No eligible recurring items.';
         return;
     }
-    echo '<p><input id="ri-filter" type="search" placeholder="Filter findings" aria-label="Filter findings"> 
+    echo '<p><input id="ri-filter" type="search" placeholder="Filter findings" aria-label="Filter findings">
         <button type="button" class="btn btn-default" id="ri-export">Export filtered CSV</button></p>
         <div class="table-responsive"><table class="table table-striped" id="ri-table"><thead><tr><th>'
         . implode('</th><th>', $headers) . '</th></tr></thead><tbody>';
