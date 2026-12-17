@@ -1,4 +1,4 @@
-.PHONY: lint test package-all package-revolut package-sales-tracker package-colete-online package-logicboxes-tools package-supermailverify package-supportpin clean
+.PHONY: lint test package-all package-revolut package-sales-tracker package-colete-online package-logicboxes-tools package-supermailverify package-supportpin clean package-revenue-inspector
 
 lint:
 	@find payments addons servers -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
@@ -6,12 +6,13 @@ lint:
 test: lint
 	@php payments/revolut/tests/selftest.php
 	@php addons/sales-tracker/tests/selftest.php
+	@php addons/revenue-inspector/tests/selftest.php
 	@php addons/colete-online/tests/selftest.php
 	@php addons/logicboxes-tools/tests/selftest.php
 	@php addons/logicboxes-tools/tests/reinclude.php
 	@php addons/logicboxes-tools/tests/reinclude-hooks.php
 
-package-all: package-revolut package-sales-tracker package-colete-online package-logicboxes-tools package-supermailverify package-supportpin
+package-all: package-revolut package-sales-tracker package-colete-online package-logicboxes-tools package-supermailverify package-supportpin package-revenue-inspector
 
 package-revolut:
 	@./scripts/package-module.sh payments/revolut revolut-whmcs
@@ -33,3 +34,6 @@ package-supportpin:
 
 clean:
 	@rm -rf dist
+
+package-revenue-inspector:
+	@bash ./scripts/package-module.sh addons/revenue-inspector serverspan-revenue-inspector-whmcs
